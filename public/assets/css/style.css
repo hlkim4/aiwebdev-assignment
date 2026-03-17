@@ -37,11 +37,13 @@ body {
 }
 
 /* ===== Photo Section (Left Side) ===== */
+
+
 .persona-photo-section {
   position: relative;
   display: flex;
-  justify-content: center; /* 가로(수평) 중앙 정렬 */
-  align-items: flex-end;    /* 핵심: 세로(수직) 정렬을 '바닥'으로 설정 */
+  justify-content: right;
+  align-items: flex-end;
   width: 100%;
   height: 100vh;
   overflow: hidden;
@@ -51,26 +53,26 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: top center;
+  object-position: right;
   position: absolute;
   top: 0;
   left: 0;
 }
 
 .persona-overlay {
-  position: relative;      /* absolute에서 relative로 변경하거나, 
-                              정중앙 배치를 위해 아예 빼도 됩니다. */
-  text-align: center;      /* 텍스트 자체 중앙 정렬 */
-  padding: 2rem;
-  z-index: 10;             /* 이미지보다 위로 오도록 설정 */
-  background: transparent;  /* 필요에 따라 그림자나 배경 추가 가능 */
+  position: absolute;
+  top: 600px;
+  left: 430px;
+  width: auto;
+  max-width: 300px;
+  text-align: center;
 }
 
 .persona-name {
   font-size: 3rem;
   font-weight: 700;
   color: var(--color-white);
-  margin-bottom: 0.5rem;
+  margin-bottom: 1.5rem;
 }
 
 .persona-quote {
@@ -83,7 +85,13 @@ body {
 
 /* ===== Details Section (Right Side) ===== */
 .persona-details {
-  background-color: var(--color-navy);
+  background: linear-gradient(
+    to bottom, 
+    #122138 0%, 
+    #122138 35%,
+    #091124 35%,
+    #091124 100%
+  );
   padding: 1.5rem;
 }
 
@@ -129,7 +137,7 @@ body {
 
 .demographics-item dt {
   font-style: italic;
-  color: var(--color-orange);
+  color: var(--color-white);
   font-size: 0.875rem;
 }
 
@@ -284,13 +292,14 @@ body {
   }
 
   .persona-details {
-    flex: 1;               
-    padding-left: 3rem;        
-    padding-right: 5rem;      
+    flex: 0 1 auto;                
+    padding-left: 1rem;        
+    padding-right: 1rem;      
     display: flex;
     flex-direction: column;
     justify-content: center;
     overflow-y: auto;
+    max-width: 800px; 
   }
 
   .details-header {

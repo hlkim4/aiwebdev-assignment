@@ -39,8 +39,11 @@ body {
 /* ===== Photo Section (Left Side) ===== */
 .persona-photo-section {
   position: relative;
+  display: flex;
+  justify-content: center; /* 가로(수평) 중앙 정렬 */
+  align-items: flex-end;    /* 핵심: 세로(수직) 정렬을 '바닥'으로 설정 */
   width: 100%;
-  min-height: 400px;
+  height: 100vh;
   overflow: hidden;
 }
 
@@ -55,12 +58,12 @@ body {
 }
 
 .persona-overlay {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  padding: 2rem 1.5rem;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, transparent 100%);
+  position: relative;      /* absolute에서 relative로 변경하거나, 
+                              정중앙 배치를 위해 아예 빼도 됩니다. */
+  text-align: center;      /* 텍스트 자체 중앙 정렬 */
+  padding: 2rem;
+  z-index: 10;             /* 이미지보다 위로 오도록 설정 */
+  background: transparent;  /* 필요에 따라 그림자나 배경 추가 가능 */
 }
 
 .persona-name {
@@ -193,7 +196,7 @@ body {
   top: 0.5rem;
   width: 8px;
   height: 8px;
-  background-color: var(--color-orange);
+  background-color: var(--color-green);
   border-radius: 50%;
 }
 
@@ -247,14 +250,24 @@ body {
 /* ===== Desktop Styles (min-width: 1024px) ===== */
 @media screen and (min-width: 1024px) {
   .persona-card {
+    display: flex;
     flex-direction: row;
-    max-height: 100vh;
-    overflow: hidden;
+    justify-content: flex-start; 
+    height: 100vh;
+    background-color: #1a2744;
   }
 
   .persona-photo-section {
-    flex: 0 0 38%;
-    min-height: 100vh;
+    flex: 0 0 auto;          
+    height: 100vh;
+    aspect-ratio: 613 / 1200; 
+  }
+
+  .persona-image {
+    width: 100%; 
+    height: 100%; 
+    object-fit: contain; 
+    display: block;
   }
 
   .persona-overlay {
@@ -271,8 +284,12 @@ body {
   }
 
   .persona-details {
-    flex: 1;
-    padding: 2.5rem;
+    flex: 1;               
+    padding-left: 3rem;        
+    padding-right: 5rem;      
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
     overflow-y: auto;
   }
 
